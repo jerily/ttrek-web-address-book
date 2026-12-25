@@ -1,0 +1,36 @@
+{% if embedded %}<link rel="stylesheet" href="{{ ttrek_cdn['ttrek-web-address-book/assets/picker.css'] or prefix ~ '/_assets/picker.css' }}">{% endif %}
+<section class="address-book-list" aria-label="{{ copy.saved }}">
+  <h2>{{ copy.saved }}</h2>
+  {% for item in entries %}
+  <article class="card">
+    <h3>{{ item.label or item.name }}</h3>
+    <pre>{{ item.display }}</pre>
+    <div class="defaults">
+      {% for role in ['shipping', 'billing'] %}{% if item['use_' ~ role] %}
+      {% if item['default_' ~ role] %}
+      <span class="badge">{{ copy['default_' ~ role] }}</span>
+      {% else %}
+      <form method="post" action="{{ path }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="revision" value="{{ item.revision }}">
+        <input type="hidden" name="id" value="{{ item.id }}">
+        <input type="hidden" name="role" value="{{ role }}">
+        <button name="action" value="make_default">{{ copy['make_' ~ role] }}</button>
+      </form>
+      {% endif %}{% endif %}{% endfor %}
+    </div>
+    <form class="actions" method="post" action="{{ path }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="revision" value="{{ item.revision }}">
+      <input type="hidden" name="id" value="{{ item.id }}">
+      <a href="{{ path }}?edit={{ item.id }}#editor">{{ copy.edit }}</a>
+      <button class="remove" name="action" value="remove">{{ copy.remove }}</button>
+    </form>
+  </article>
+  {% else %}
+  <div class="empty">
+    <p>{{ copy.empty }}</p>
+    <a href="{{ path }}#editor">{{ copy.add }} <span aria-hidden="true">→</span></a>
+  </div>
+  {% endfor %}
+</section>

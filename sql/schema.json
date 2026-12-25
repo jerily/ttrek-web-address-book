@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "name": "web_addresses",
+      "columns": {
+        "tenant":       {"type": "varchar", "length": 255, "not_null": true},
+        "user_id":      {"type": "varchar", "length": 255, "not_null": true},
+        "id":           {"type": "varchar", "length": 32, "not_null": true},
+        "slot":         {"type": "integer", "not_null": true, "check": "slot >= 1 AND slot <= 50"},
+        "label":        {"type": "text", "not_null": true},
+        "name":         {"type": "text", "not_null": true},
+        "organization": {"type": "text", "not_null": true},
+        "line1":        {"type": "text", "not_null": true},
+        "line2":        {"type": "text", "not_null": true},
+        "city":         {"type": "varchar", "length": 100, "not_null": true},
+        "state":        {"type": "varchar", "length": 100, "not_null": true},
+        "postal_code":  {"type": "varchar", "length": 20, "not_null": true},
+        "country":      {"type": "varchar", "length": 2, "not_null": true},
+        "phone":        {"type": "text", "not_null": true},
+        "shipping":     {"type": "integer", "not_null": true, "check": "shipping IN (0, 1)"},
+        "billing":      {"type": "integer", "not_null": true, "check": "billing IN (0, 1)"},
+        "revision":     {"type": "varchar", "length": 32, "not_null": true},
+        "created_at":   {"type": "bigint", "not_null": true},
+        "updated_at":   {"type": "bigint", "not_null": true}
+      },
+      "primary_key": ["tenant", "user_id", "id"],
+      "unique": [["tenant", "user_id", "slot"]],
+      "indexes": [
+        {"name": "web_addresses_shipping", "columns": ["tenant", "user_id", "shipping"]},
+        {"name": "web_addresses_billing", "columns": ["tenant", "user_id", "billing"]},
+        {"name": "web_addresses_locality", "columns": ["tenant", "country", "state", "city"]},
+        {"name": "web_addresses_postal", "columns": ["tenant", "country", "postal_code"]}
+      ]
+    },
+    {
+      "name": "web_address_defaults",
+      "columns": {
+        "tenant":       {"type": "varchar", "length": 255, "not_null": true},
+        "user_id":      {"type": "varchar", "length": 255, "not_null": true},
+        "role":         {"type": "varchar", "length": 16, "not_null": true, "check": "role IN ('shipping', 'billing')"},
+        "address_id":   {"type": "varchar", "length": 32, "not_null": true}
+      },
+      "primary_key": ["tenant", "user_id", "role"],
+      "foreign_keys": [
+        {
+          "columns": ["tenant", "user_id", "address_id"],
+          "table": "web_addresses",
+          "referenced_columns": ["tenant", "user_id", "id"],
+          "on_delete": "cascade"
+        }
+      ]
+    }
+  ]
+}

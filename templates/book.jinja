@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ copy.manage }}</title>
+  <link rel="stylesheet" href="{{ ttrek_cdn['ttrek-web-address-book/assets/book.css'] or prefix ~ '/_assets/book.css' }}">
+  {% include "page-assets.jinja" %}
+</head>
+<body>
+<main>
+  <nav><a href="/"><span aria-hidden="true">←</span> {{ copy.home }}</a></nav>
+  <header class="book-title"><h1>{{ copy.manage }}</h1></header>
+  <div class="columns">
+    {% include "list.jinja" %}
+    {% include "editor.jinja" %}
+  </div>
+</main>
+</body>
+</html>

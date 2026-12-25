@@ -1,0 +1,6 @@
+Country codes and names
+
+Source: https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz
+Release: 2026f
+License: Public domain
+Converted from iso3166.tab in the IANA time zone database. Names follow tzdb selection conventions.

@@ -1,0 +1,251 @@
+{"format":"tpersist","version":1,"dialect":"sqlite","schema":{"version":1,"tables":[{"name":"countries","columns":{"country_code":{"type":"text"},"name":{"type":"text"}}}]}}
+{"table":"countries","values":{"country_code":"AD","name":"Andorra"}}
+{"table":"countries","values":{"country_code":"AE","name":"United Arab Emirates"}}
+{"table":"countries","values":{"country_code":"AF","name":"Afghanistan"}}
+{"table":"countries","values":{"country_code":"AG","name":"Antigua & Barbuda"}}
+{"table":"countries","values":{"country_code":"AI","name":"Anguilla"}}
+{"table":"countries","values":{"country_code":"AL","name":"Albania"}}
+{"table":"countries","values":{"country_code":"AM","name":"Armenia"}}
+{"table":"countries","values":{"country_code":"AO","name":"Angola"}}
+{"table":"countries","values":{"country_code":"AQ","name":"Antarctica"}}
+{"table":"countries","values":{"country_code":"AR","name":"Argentina"}}
+{"table":"countries","values":{"country_code":"AS","name":"Samoa (American)"}}
+{"table":"countries","values":{"country_code":"AT","name":"Austria"}}
+{"table":"countries","values":{"country_code":"AU","name":"Australia"}}
+{"table":"countries","values":{"country_code":"AW","name":"Aruba"}}
+{"table":"countries","values":{"country_code":"AX","name":"Åland Islands"}}
+{"table":"countries","values":{"country_code":"AZ","name":"Azerbaijan"}}
+{"table":"countries","values":{"country_code":"BA","name":"Bosnia & Herzegovina"}}
+{"table":"countries","values":{"country_code":"BB","name":"Barbados"}}
+{"table":"countries","values":{"country_code":"BD","name":"Bangladesh"}}
+{"table":"countries","values":{"country_code":"BE","name":"Belgium"}}
+{"table":"countries","values":{"country_code":"BF","name":"Burkina Faso"}}
+{"table":"countries","values":{"country_code":"BG","name":"Bulgaria"}}
+{"table":"countries","values":{"country_code":"BH","name":"Bahrain"}}
+{"table":"countries","values":{"country_code":"BI","name":"Burundi"}}
+{"table":"countries","values":{"country_code":"BJ","name":"Benin"}}
+{"table":"countries","values":{"country_code":"BL","name":"St Barthelemy"}}
+{"table":"countries","values":{"country_code":"BM","name":"Bermuda"}}
+{"table":"countries","values":{"country_code":"BN","name":"Brunei"}}
+{"table":"countries","values":{"country_code":"BO","name":"Bolivia"}}
+{"table":"countries","values":{"country_code":"BQ","name":"Caribbean NL"}}
+{"table":"countries","values":{"country_code":"BR","name":"Brazil"}}
+{"table":"countries","values":{"country_code":"BS","name":"Bahamas"}}
+{"table":"countries","values":{"country_code":"BT","name":"Bhutan"}}
+{"table":"countries","values":{"country_code":"BV","name":"Bouvet Island"}}
+{"table":"countries","values":{"country_code":"BW","name":"Botswana"}}
+{"table":"countries","values":{"country_code":"BY","name":"Belarus"}}
+{"table":"countries","values":{"country_code":"BZ","name":"Belize"}}
+{"table":"countries","values":{"country_code":"CA","name":"Canada"}}
+{"table":"countries","values":{"country_code":"CC","name":"Cocos (Keeling) Islands"}}
+{"table":"countries","values":{"country_code":"CD","name":"Congo (Dem. Rep.)"}}
+{"table":"countries","values":{"country_code":"CF","name":"Central African Rep."}}
+{"table":"countries","values":{"country_code":"CG","name":"Congo (Rep.)"}}
+{"table":"countries","values":{"country_code":"CH","name":"Switzerland"}}
+{"table":"countries","values":{"country_code":"CI","name":"Côte d’Ivoire"}}
+{"table":"countries","values":{"country_code":"CK","name":"Cook Islands"}}
+{"table":"countries","values":{"country_code":"CL","name":"Chile"}}
+{"table":"countries","values":{"country_code":"CM","name":"Cameroon"}}
+{"table":"countries","values":{"country_code":"CN","name":"China"}}
+{"table":"countries","values":{"country_code":"CO","name":"Colombia"}}
+{"table":"countries","values":{"country_code":"CR","name":"Costa Rica"}}
+{"table":"countries","values":{"country_code":"CU","name":"Cuba"}}
+{"table":"countries","values":{"country_code":"CV","name":"Cape Verde"}}
+{"table":"countries","values":{"country_code":"CW","name":"Curaçao"}}
+{"table":"countries","values":{"country_code":"CX","name":"Christmas Island"}}
+{"table":"countries","values":{"country_code":"CY","name":"Cyprus"}}
+{"table":"countries","values":{"country_code":"CZ","name":"Czech Republic"}}
+{"table":"countries","values":{"country_code":"DE","name":"Germany"}}
+{"table":"countries","values":{"country_code":"DJ","name":"Djibouti"}}
+{"table":"countries","values":{"country_code":"DK","name":"Denmark"}}
+{"table":"countries","values":{"country_code":"DM","name":"Dominica"}}
+{"table":"countries","values":{"country_code":"DO","name":"Dominican Republic"}}
+{"table":"countries","values":{"country_code":"DZ","name":"Algeria"}}
+{"table":"countries","values":{"country_code":"EC","name":"Ecuador"}}
+{"table":"countries","values":{"country_code":"EE","name":"Estonia"}}
+{"table":"countries","values":{"country_code":"EG","name":"Egypt"}}
+{"table":"countries","values":{"country_code":"EH","name":"Western Sahara"}}
+{"table":"countries","values":{"country_code":"ER","name":"Eritrea"}}
+{"table":"countries","values":{"country_code":"ES","name":"Spain"}}
+{"table":"countries","values":{"country_code":"ET","name":"Ethiopia"}}
+{"table":"countries","values":{"country_code":"FI","name":"Finland"}}
+{"table":"countries","values":{"country_code":"FJ","name":"Fiji"}}
+{"table":"countries","values":{"country_code":"FK","name":"Falkland Islands"}}
+{"table":"countries","values":{"country_code":"FM","name":"Micronesia"}}
+{"table":"countries","values":{"country_code":"FO","name":"Faroe Islands"}}
+{"table":"countries","values":{"country_code":"FR","name":"France"}}
+{"table":"countries","values":{"country_code":"GA","name":"Gabon"}}
+{"table":"countries","values":{"country_code":"GB","name":"Britain (UK)"}}
+{"table":"countries","values":{"country_code":"GD","name":"Grenada"}}
+{"table":"countries","values":{"country_code":"GE","name":"Georgia"}}
+{"table":"countries","values":{"country_code":"GF","name":"French Guiana"}}
+{"table":"countries","values":{"country_code":"GG","name":"Guernsey"}}
+{"table":"countries","values":{"country_code":"GH","name":"Ghana"}}
+{"table":"countries","values":{"country_code":"GI","name":"Gibraltar"}}
+{"table":"countries","values":{"country_code":"GL","name":"Greenland"}}
+{"table":"countries","values":{"country_code":"GM","name":"Gambia"}}
+{"table":"countries","values":{"country_code":"GN","name":"Guinea"}}
+{"table":"countries","values":{"country_code":"GP","name":"Guadeloupe"}}
+{"table":"countries","values":{"country_code":"GQ","name":"Equatorial Guinea"}}
+{"table":"countries","values":{"country_code":"GR","name":"Greece"}}
+{"table":"countries","values":{"country_code":"GS","name":"South Georgia & the South Sandwich Islands"}}
+{"table":"countries","values":{"country_code":"GT","name":"Guatemala"}}
+{"table":"countries","values":{"country_code":"GU","name":"Guam"}}
+{"table":"countries","values":{"country_code":"GW","name":"Guinea-Bissau"}}
+{"table":"countries","values":{"country_code":"GY","name":"Guyana"}}
+{"table":"countries","values":{"country_code":"HK","name":"Hong Kong"}}
+{"table":"countries","values":{"country_code":"HM","name":"Heard Island & McDonald Islands"}}
+{"table":"countries","values":{"country_code":"HN","name":"Honduras"}}
+{"table":"countries","values":{"country_code":"HR","name":"Croatia"}}
+{"table":"countries","values":{"country_code":"HT","name":"Haiti"}}
+{"table":"countries","values":{"country_code":"HU","name":"Hungary"}}
+{"table":"countries","values":{"country_code":"ID","name":"Indonesia"}}
+{"table":"countries","values":{"country_code":"IE","name":"Ireland"}}
+{"table":"countries","values":{"country_code":"IL","name":"Israel"}}
+{"table":"countries","values":{"country_code":"IM","name":"Isle of Man"}}
+{"table":"countries","values":{"country_code":"IN","name":"India"}}
+{"table":"countries","values":{"country_code":"IO","name":"British Indian Ocean Territory"}}
+{"table":"countries","values":{"country_code":"IQ","name":"Iraq"}}
+{"table":"countries","values":{"country_code":"IR","name":"Iran"}}
+{"table":"countries","values":{"country_code":"IS","name":"Iceland"}}
+{"table":"countries","values":{"country_code":"IT","name":"Italy"}}
+{"table":"countries","values":{"country_code":"JE","name":"Jersey"}}
+{"table":"countries","values":{"country_code":"JM","name":"Jamaica"}}
+{"table":"countries","values":{"country_code":"JO","name":"Jordan"}}
+{"table":"countries","values":{"country_code":"JP","name":"Japan"}}
+{"table":"countries","values":{"country_code":"KE","name":"Kenya"}}
+{"table":"countries","values":{"country_code":"KG","name":"Kyrgyzstan"}}
+{"table":"countries","values":{"country_code":"KH","name":"Cambodia"}}
+{"table":"countries","values":{"country_code":"KI","name":"Kiribati"}}
+{"table":"countries","values":{"country_code":"KM","name":"Comoros"}}
+{"table":"countries","values":{"country_code":"KN","name":"St Kitts & Nevis"}}
+{"table":"countries","values":{"country_code":"KP","name":"Korea (North)"}}
+{"table":"countries","values":{"country_code":"KR","name":"Korea (South)"}}
+{"table":"countries","values":{"country_code":"KW","name":"Kuwait"}}
+{"table":"countries","values":{"country_code":"KY","name":"Cayman Islands"}}
+{"table":"countries","values":{"country_code":"KZ","name":"Kazakhstan"}}
+{"table":"countries","values":{"country_code":"LA","name":"Laos"}}
+{"table":"countries","values":{"country_code":"LB","name":"Lebanon"}}
+{"table":"countries","values":{"country_code":"LC","name":"St Lucia"}}
+{"table":"countries","values":{"country_code":"LI","name":"Liechtenstein"}}
+{"table":"countries","values":{"country_code":"LK","name":"Sri Lanka"}}
+{"table":"countries","values":{"country_code":"LR","name":"Liberia"}}
+{"table":"countries","values":{"country_code":"LS","name":"Lesotho"}}
+{"table":"countries","values":{"country_code":"LT","name":"Lithuania"}}
+{"table":"countries","values":{"country_code":"LU","name":"Luxembourg"}}
+{"table":"countries","values":{"country_code":"LV","name":"Latvia"}}
+{"table":"countries","values":{"country_code":"LY","name":"Libya"}}
+{"table":"countries","values":{"country_code":"MA","name":"Morocco"}}
+{"table":"countries","values":{"country_code":"MC","name":"Monaco"}}
+{"table":"countries","values":{"country_code":"MD","name":"Moldova"}}
+{"table":"countries","values":{"country_code":"ME","name":"Montenegro"}}
+{"table":"countries","values":{"country_code":"MF","name":"St Martin (French)"}}
+{"table":"countries","values":{"country_code":"MG","name":"Madagascar"}}
+{"table":"countries","values":{"country_code":"MH","name":"Marshall Islands"}}
+{"table":"countries","values":{"country_code":"MK","name":"North Macedonia"}}
+{"table":"countries","values":{"country_code":"ML","name":"Mali"}}
+{"table":"countries","values":{"country_code":"MM","name":"Myanmar (Burma)"}}
+{"table":"countries","values":{"country_code":"MN","name":"Mongolia"}}
+{"table":"countries","values":{"country_code":"MO","name":"Macau"}}
+{"table":"countries","values":{"country_code":"MP","name":"Northern Mariana Islands"}}
+{"table":"countries","values":{"country_code":"MQ","name":"Martinique"}}
+{"table":"countries","values":{"country_code":"MR","name":"Mauritania"}}
+{"table":"countries","values":{"country_code":"MS","name":"Montserrat"}}
+{"table":"countries","values":{"country_code":"MT","name":"Malta"}}
+{"table":"countries","values":{"country_code":"MU","name":"Mauritius"}}
+{"table":"countries","values":{"country_code":"MV","name":"Maldives"}}
+{"table":"countries","values":{"country_code":"MW","name":"Malawi"}}
+{"table":"countries","values":{"country_code":"MX","name":"Mexico"}}
+{"table":"countries","values":{"country_code":"MY","name":"Malaysia"}}
+{"table":"countries","values":{"country_code":"MZ","name":"Mozambique"}}
+{"table":"countries","values":{"country_code":"NA","name":"Namibia"}}
+{"table":"countries","values":{"country_code":"NC","name":"New Caledonia"}}
+{"table":"countries","values":{"country_code":"NE","name":"Niger"}}
+{"table":"countries","values":{"country_code":"NF","name":"Norfolk Island"}}
+{"table":"countries","values":{"country_code":"NG","name":"Nigeria"}}
+{"table":"countries","values":{"country_code":"NI","name":"Nicaragua"}}
+{"table":"countries","values":{"country_code":"NL","name":"Netherlands"}}
+{"table":"countries","values":{"country_code":"NO","name":"Norway"}}
+{"table":"countries","values":{"country_code":"NP","name":"Nepal"}}
+{"table":"countries","values":{"country_code":"NR","name":"Nauru"}}
+{"table":"countries","values":{"country_code":"NU","name":"Niue"}}
+{"table":"countries","values":{"country_code":"NZ","name":"New Zealand"}}
+{"table":"countries","values":{"country_code":"OM","name":"Oman"}}
+{"table":"countries","values":{"country_code":"PA","name":"Panama"}}
+{"table":"countries","values":{"country_code":"PE","name":"Peru"}}
+{"table":"countries","values":{"country_code":"PF","name":"French Polynesia"}}
+{"table":"countries","values":{"country_code":"PG","name":"Papua New Guinea"}}
+{"table":"countries","values":{"country_code":"PH","name":"Philippines"}}
+{"table":"countries","values":{"country_code":"PK","name":"Pakistan"}}
+{"table":"countries","values":{"country_code":"PL","name":"Poland"}}
+{"table":"countries","values":{"country_code":"PM","name":"St Pierre & Miquelon"}}
+{"table":"countries","values":{"country_code":"PN","name":"Pitcairn"}}
+{"table":"countries","values":{"country_code":"PR","name":"Puerto Rico"}}
+{"table":"countries","values":{"country_code":"PS","name":"Palestine"}}
+{"table":"countries","values":{"country_code":"PT","name":"Portugal"}}
+{"table":"countries","values":{"country_code":"PW","name":"Palau"}}
+{"table":"countries","values":{"country_code":"PY","name":"Paraguay"}}
+{"table":"countries","values":{"country_code":"QA","name":"Qatar"}}
+{"table":"countries","values":{"country_code":"RE","name":"Réunion"}}
+{"table":"countries","values":{"country_code":"RO","name":"Romania"}}
+{"table":"countries","values":{"country_code":"RS","name":"Serbia"}}
+{"table":"countries","values":{"country_code":"RU","name":"Russia"}}
+{"table":"countries","values":{"country_code":"RW","name":"Rwanda"}}
+{"table":"countries","values":{"country_code":"SA","name":"Saudi Arabia"}}
+{"table":"countries","values":{"country_code":"SB","name":"Solomon Islands"}}
+{"table":"countries","values":{"country_code":"SC","name":"Seychelles"}}
+{"table":"countries","values":{"country_code":"SD","name":"Sudan"}}
+{"table":"countries","values":{"country_code":"SE","name":"Sweden"}}
+{"table":"countries","values":{"country_code":"SG","name":"Singapore"}}
+{"table":"countries","values":{"country_code":"SH","name":"St Helena"}}
+{"table":"countries","values":{"country_code":"SI","name":"Slovenia"}}
+{"table":"countries","values":{"country_code":"SJ","name":"Svalbard & Jan Mayen"}}
+{"table":"countries","values":{"country_code":"SK","name":"Slovakia"}}
+{"table":"countries","values":{"country_code":"SL","name":"Sierra Leone"}}
+{"table":"countries","values":{"country_code":"SM","name":"San Marino"}}
+{"table":"countries","values":{"country_code":"SN","name":"Senegal"}}
+{"table":"countries","values":{"country_code":"SO","name":"Somalia"}}
+{"table":"countries","values":{"country_code":"SR","name":"Suriname"}}
+{"table":"countries","values":{"country_code":"SS","name":"South Sudan"}}
+{"table":"countries","values":{"country_code":"ST","name":"Sao Tome & Principe"}}
+{"table":"countries","values":{"country_code":"SV","name":"El Salvador"}}
+{"table":"countries","values":{"country_code":"SX","name":"St Maarten (Dutch)"}}
+{"table":"countries","values":{"country_code":"SY","name":"Syria"}}
+{"table":"countries","values":{"country_code":"SZ","name":"Eswatini (Swaziland)"}}
+{"table":"countries","values":{"country_code":"TC","name":"Turks & Caicos Is"}}
+{"table":"countries","values":{"country_code":"TD","name":"Chad"}}
+{"table":"countries","values":{"country_code":"TF","name":"French S. Terr."}}
+{"table":"countries","values":{"country_code":"TG","name":"Togo"}}
+{"table":"countries","values":{"country_code":"TH","name":"Thailand"}}
+{"table":"countries","values":{"country_code":"TJ","name":"Tajikistan"}}
+{"table":"countries","values":{"country_code":"TK","name":"Tokelau"}}
+{"table":"countries","values":{"country_code":"TL","name":"East Timor"}}
+{"table":"countries","values":{"country_code":"TM","name":"Turkmenistan"}}
+{"table":"countries","values":{"country_code":"TN","name":"Tunisia"}}
+{"table":"countries","values":{"country_code":"TO","name":"Tonga"}}
+{"table":"countries","values":{"country_code":"TR","name":"Turkey"}}
+{"table":"countries","values":{"country_code":"TT","name":"Trinidad & Tobago"}}
+{"table":"countries","values":{"country_code":"TV","name":"Tuvalu"}}
+{"table":"countries","values":{"country_code":"TW","name":"Taiwan"}}
+{"table":"countries","values":{"country_code":"TZ","name":"Tanzania"}}
+{"table":"countries","values":{"country_code":"UA","name":"Ukraine"}}
+{"table":"countries","values":{"country_code":"UG","name":"Uganda"}}
+{"table":"countries","values":{"country_code":"UM","name":"US minor outlying islands"}}
+{"table":"countries","values":{"country_code":"US","name":"United States"}}
+{"table":"countries","values":{"country_code":"UY","name":"Uruguay"}}
+{"table":"countries","values":{"country_code":"UZ","name":"Uzbekistan"}}
+{"table":"countries","values":{"country_code":"VA","name":"Vatican City"}}
+{"table":"countries","values":{"country_code":"VC","name":"St Vincent"}}
+{"table":"countries","values":{"country_code":"VE","name":"Venezuela"}}
+{"table":"countries","values":{"country_code":"VG","name":"Virgin Islands (UK)"}}
+{"table":"countries","values":{"country_code":"VI","name":"Virgin Islands (US)"}}
+{"table":"countries","values":{"country_code":"VN","name":"Vietnam"}}
+{"table":"countries","values":{"country_code":"VU","name":"Vanuatu"}}
+{"table":"countries","values":{"country_code":"WF","name":"Wallis & Futuna"}}
+{"table":"countries","values":{"country_code":"WS","name":"Samoa (western)"}}
+{"table":"countries","values":{"country_code":"YE","name":"Yemen"}}
+{"table":"countries","values":{"country_code":"YT","name":"Mayotte"}}
+{"table":"countries","values":{"country_code":"ZA","name":"South Africa"}}
+{"table":"countries","values":{"country_code":"ZM","name":"Zambia"}}
+{"table":"countries","values":{"country_code":"ZW","name":"Zimbabwe"}}
+{"complete":true,"counts":{"countries":249}}

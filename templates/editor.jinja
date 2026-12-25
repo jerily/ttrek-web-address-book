@@ -1,0 +1,24 @@
+{% if embedded %}
+<link rel="stylesheet" href="{{ ttrek_cdn['ttrek-web-address-book/assets/picker.css'] or prefix ~ '/_assets/picker.css' }}">
+{% include "page-assets.jinja" %}
+{% endif %}
+<form {% if not embedded %}id="editor" {% endif %}class="editor address-book-editor" method="post" action="{{ path }}" aria-label="{% if edit %}{{ copy.edit }}{% else %}{{ copy.add }}{% endif %}">
+  <h2>{% if edit %}{{ copy.edit }}{% else %}{{ copy.add }}{% endif %}</h2>
+  {% if message %}<p role="alert">{{ message }}</p>{% endif %}
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="revision" value="{{ revision }}">
+  <input type="hidden" name="id" value="{{ edit }}">
+  <div class="fields address-entry">
+    {{ address_inputs | safe }}
+  </div>
+  <fieldset><legend>{{ copy.use }}</legend>
+    <label><input type="checkbox" name="shipping" value="1"{% if shipping %} checked{% endif %}> {{ copy.shipping }}</label>
+    <label><input type="checkbox" name="billing" value="1"{% if billing %} checked{% endif %}> {{ copy.billing }}</label>
+  </fieldset>
+  <div class="fields address-entry">
+    <p class="address-lines"><label>{{ copy.label }} <input name="label" maxlength="80" value="{{ entry.label }}"></label></p>
+  </div>
+  <div class="actions"><button class="save" name="action" value="save">{{ copy.save }}</button>
+    {% if edit %}<a href="{{ path }}">{{ copy.cancel }}</a>{% endif %}
+  </div>
+</form>

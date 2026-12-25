@@ -1,0 +1,43 @@
+package require tcltest
+namespace import ::tcltest::test
+lappend auto_path [file dirname [file dirname [file normalize [info script]]]]
+package require ttrek-web-address-book
+set form {name 山田 line1 丸の内 city 東京 country JP phone {+1 (416) 555-0123}}
+
+test international-address {preserve scripts, line order and leading zeroes, independently validate phone} -body {
+    set entry [::ttrek::web::address_book::normalize [dict merge $form [list line2 "一丁目\r\n建物\r\n一階" postal_code 00123]] {line2 phone}]
+    list [dict get $entry phone] [dict get $entry postal_code] [dict get $entry line2]
+} -result [list +14165550123 00123 "一丁目\n建物\n一階"]
+
+test international-phone {reject a missing contact, an unknown prefix, prefix alone, letters or excess digits} -body {
+    lmap phone {{} +999123456 +44 +1-ABC-5555 +1234567890123456} {
+        catch {::ttrek::web::address_book::normalize [dict replace $form phone $phone]} msg options
+        dict get $options -errorcode
+    }
+} -result [lrepeat 5 {TTREK DATA 422}]
+
+test calling-code-pack {shared +1 and a three-digit geographic calling code are both recognized} -body {
+    lmap phone {+12025550123 +14165550123 +358401234567} {
+        dict get [::ttrek::web::address_book::normalize [dict replace $form phone $phone]] phone
+    }
+} -result {+12025550123 +14165550123 +358401234567}
+
+test country-select {the editor and embedded picker include the bundle and preserve the selected country code} -body {
+    set bookFields [dict create prefix {S /addresses} path {S /addresses} entries {L {}} entry {M {country {S JP}}} \
+        usage {S shipping} form_required {BOOL 1}]
+    set book [::ttrek::web::address_book::render book $bookFields {}]
+    set picker [::ttrek::web::address_book::picker /addresses billing {} {country JP}]
+    set bundle [::ttrek::web::components::resolve ui-blocks]
+    set result {}
+    foreach html [list $book $picker] usage {shipping billing} {
+        lappend result [expr {[string first [dict get $bundle module] $html] >= 0}] \
+            [expr {[string first [lindex [dict get $bundle css] 0] $html] >= 0}] \
+            [regexp [format {<select[^>]*data-combobox[^>]*name="country"[^>]*autocomplete="%s country"[^>]*required} $usage] $html] \
+            [expr {[string first {<option value="JP" selected>Japan</option>} $html] >= 0}]
+    }
+    set result
+} -result {1 1 1 1 1 1 1 1}
+
+set failed $::tcltest::numTests(Failed)
+::tcltest::cleanupTests
+exit [expr {$failed != 0}]

@@ -1,0 +1,136 @@
+.address-book-picker {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--rule, var(--line, #c8cbc7));
+  border-radius: .4rem;
+}
+.address-book-picker > legend {
+  padding-inline: .35rem;
+  font-size: 1.15em;
+  font-weight: 600;
+}
+:is(.address-book-picker, .address-book-editor) .address-entry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+:is(.address-book-picker, .address-book-editor) .address-entry > p {
+  min-inline-size: 0;
+  margin: 0;
+}
+:is(.address-book-picker, .address-book-editor) :is(.address-lines, .address-remember) {
+  grid-column: 1 / -1;
+}
+:is(.address-book-picker, .address-book-editor) .address-entry > p > label {
+  display: block;
+  font-weight: 600;
+}
+:is(.address-book-picker, .address-book-editor) .address-entry > p > label > :is(input, select, textarea) {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  margin-block-start: .35rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--rule, var(--line, #999e91));
+  border-radius: .3rem;
+  background: var(--surface, Field);
+  color: var(--ink, FieldText);
+  font: inherit;
+  font-weight: 400;
+}
+:is(.address-book-picker, .address-book-editor) .ttrek-combobox {
+  margin-block-start: .35rem;
+  --combobox-accent: var(--green, var(--violet, #286356));
+  --combobox-surface: var(--surface, Field);
+  --combobox-ink: var(--ink, FieldText);
+  --combobox-border: var(--rule, var(--line, #999e91));
+  --combobox-radius: .3rem;
+}
+.address-book-picker .address-choices {
+  display: grid;
+  gap: .5rem;
+}
+.address-book-picker .address-choice,
+.address-book-picker .address-remember {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.address-book-picker .address-choice {
+  padding: .8rem 1rem;
+  border: 1px solid var(--rule, var(--line, #c8cbc7));
+  border-radius: .4rem;
+}
+.address-book-picker .address-choice:has(:checked) {
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.address-book-picker .address-choice:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.address-book-picker :is(.address-choice, .address-remember) > input {
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: 0;
+  margin: .13rem 0 0;
+  padding: 0;
+  accent-color: var(--green, var(--violet, auto));
+}
+.address-book-picker .address-choice > span {
+  overflow-wrap: anywhere;
+}
+.address-book-picker .address-details {
+  display: block;
+  margin-top: .2rem;
+  white-space: pre-line;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.address-book-picker .address-choices:has(input[name="saved_address"]:checked:not([value=""])) ~ .address-entry {
+  display: none;
+}
+
+.address-book-editor, .address-book-list .card, .address-book-list .empty {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  min-inline-size: 0;
+  border: 1px solid var(--rule, var(--line, #c8cbc7));
+  border-radius: .4rem;
+  overflow-wrap: anywhere;
+}
+.address-book-list :is(.card, .empty) { margin-block-start: 1rem; }
+.address-book-list pre {
+  white-space: pre-wrap;
+  font: inherit;
+  margin: 0;
+}
+.address-book-list .badge {
+  padding: .2rem .6rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  border-radius: 1rem;
+}
+.address-book-editor fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.address-book-editor fieldset label { margin-inline-end: 1rem; }
+.address-book-list .defaults, :is(.address-book-list, .address-book-editor) .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+}
+:is(.address-book-list, .address-book-editor) button {
+  font: inherit;
+  padding: .5rem .8rem;
+  cursor: pointer;
+}

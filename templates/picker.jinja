@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="{{ ttrek_cdn['ttrek-web-address-book/assets/picker.css'] or prefix ~ '/_assets/picker.css' }}">
+{% include "page-assets.jinja" %}
+<fieldset class="address-book-picker"><legend>{% if purpose == "shipping" %}{{ copy.destination }}{% elif purpose == "billing" %}{{ copy.billing_address }}{% else %}{{ copy.choose_address }}{% endif %}</legend>
+{% if entries %}
+<div class="address-choices">
+  {% for item in entries %}
+  <label class="address-choice">
+    <input type="radio" name="saved_address" value="{{ item.selection }}"{% if item.checked %} checked{% endif %}>
+    <span><strong>{{ item.title }}</strong><span class="address-details">{{ item.details }}</span></span>
+  </label>
+  {% endfor %}
+  <label class="address-choice">
+    <input type="radio" name="saved_address" value=""{% if one_time %} checked{% endif %}>
+    <span>{% if purpose == "shipping" %}{{ copy.one_time }}{% else %}{{ copy.enter_address }}{% endif %}</span>
+  </label>
+</div>
+{% endif %}
+<p><a href="{{ prefix }}">{{ copy.manage }}</a></p>
+<div class="address-entry">
+  {{ address_inputs | safe }}
+  {% if purpose == "shipping" %}<label class="address-remember"><input type="checkbox" name="save_address" value="1"{% if entry.save_address == "1" %} checked{% endif %}> {{ copy.remember }}</label>{% endif %}
+</div>
+</fieldset>

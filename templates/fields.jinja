@@ -1,0 +1,15 @@
+<p><label>{{ copy.name }} <input name="name" type="text" autocomplete="{{ usage }} name" maxlength="128" value="{{ entry.name }}"{% if form_required %} required{% endif %}></label></p>
+{% if show_organization %}
+<p><label>{{ copy.organization }} <input name="organization" type="text" autocomplete="{{ usage }} organization" maxlength="128" value="{{ entry.organization }}"></label></p>
+{% endif %}
+<p class="address-lines"><label>{{ copy.line1 }} <input name="line1" type="text" autocomplete="{{ usage }} address-line1" maxlength="160" value="{{ entry.line1 }}"{% if form_required %} required{% endif %}></label></p>
+{% if show_additional_address_lines %}
+<p class="address-lines"><label>{{ copy.line2 }} <textarea name="line2" rows="3" autocomplete="{{ usage }} address-line2" maxlength="480">{{ entry.line2 }}</textarea></label></p>
+{% endif %}
+<p><label>{{ copy.city }} <input name="city" type="text" autocomplete="{{ usage }} address-level2" maxlength="100" value="{{ entry.city }}"></label></p>
+<p><label>{{ copy.state }} <input name="state" type="text" autocomplete="{{ usage }} address-level1" maxlength="100" value="{{ entry.state }}"></label></p>
+<p><label>{{ copy.postal_code }} <input name="postal_code" type="text" autocomplete="{{ usage }} postal-code" maxlength="20" value="{{ entry.postal_code }}"></label></p>
+{% if show_contact_phone %}
+<p><label>{{ copy.phone }} <input name="phone" type="tel" autocomplete="{{ usage }} tel" maxlength="40" value="{{ entry.phone }}"{% if form_required %} required{% endif %}></label></p>
+{% endif %}
+<p><label>{{ copy.country }} <select data-combobox data-no-results="{{ copy.no_matching_countries }}" name="country" autocomplete="{{ usage }} country"{% if form_required %} required{% endif %}><option value="">{{ copy.choose }}</option>{% for option in countries %}<option value="{{ option.code }}"{% if option.code == entry.country %} selected{% endif %}>{{ option.label }}</option>{% endfor %}</select></label></p>

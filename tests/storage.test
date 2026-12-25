@@ -1,0 +1,317 @@
+package require tcltest
+namespace import ::tcltest::test
+lappend auto_path [file dirname [file dirname [file normalize [info script]]]]
+package require ttrek-web-address-book
+package require ttrek-web-adapters 0.3.0
+package require sqlite3
+
+# Exercise the real session, adapter, safe interpreter and native editor on one store.
+namespace eval ::booktest {
+    variable uid user_[::ksuid::generate_ksuid]
+    variable fields {name 山田 organization Company line1 丸の内 line2 一階 city 東京 state Tokyo postal_code 00123 country JP phone +14165550123 label Office}
+    variable aead [::tink::register_keyset [::tink::aead::create_keyset AES256_GCM]]
+    variable mac [::tink::register_keyset [::tink::mac::create_keyset HMAC_SHA256]]
+    variable policy [dict create db_dialect sqlite tenant example aead $aead mac $mac email_hash_salt test login_captcha_after 0]
+    close [file tempfile filename]
+    variable db [::tpersist::db_connect -database $filename -autobegin 0]
+    ::ttrek::web::user::initdb $db $policy
+    ::ttrek::web::address_book::initdb $db
+    ::ttrek::web::address_book::initdb $db
+    sqlite3 ::booktest::sql $filename
+    sql eval {PRAGMA foreign_keys = ON}
+    variable store [::ttrek::web::user::create -connection $db -config $policy]
+    ::ttrek::web::user::insert $store web_user_users [dict create id $uid active 1 verified 1 mfa_secret {} last_step -1 revision 0 \
+        email_key test email [::ttrek::web::user::seal $store test@example.com [list email $uid]] password {} username {} created_at 1]
+    variable token [::ttrek::web::user::new_session $store auth $uid]
+    variable cookies [::tsession::cookie::create -name session -mac $mac -secure 0]
+    variable cookie [lindex [split [dict get [::tsession::cookie::issue $cookies {} $token] headers Set-Cookie] {;}] 0]
+    variable auth [dict create -store $store -session-cookie $cookies -config {origin https://example.test}]
+    variable request [dict create method POST headers [dict create cookie $cookie content-type application/x-www-form-urlencoded]]
+    variable csrf [::ttrek::web::user::csrf $auth issue $request {} {}]
+    variable mount [dict create -store $store -user $auth -prefix /addresses -fields {organization line2 phone} -writable true]
+    variable child [interp create -safe]
+}
+
+proc ::booktest::bind {user {method POST} {writable true}} {
+    variable child
+    variable mount
+    variable request
+    set commands {}
+    set service [list ::ttrek::web::address_book::member $mount [dict replace $request method $method] {} $writable]
+    ::ttrek::web::adapters::bind_instances commands {ttrek-web-address-book true} {ttrek-web-address-book /addresses} \
+        [dict create ttrek-web-address-book $service] $user
+    dict for {name command} $commands {interp alias $child $name {} {*}$command}
+}
+
+proc ::booktest::call {args} {
+    variable child
+    interp eval $child [list address_book {*}$args]
+}
+
+proc ::booktest::status {args} {
+    try {
+        call {*}$args
+        return 200
+    } trap {TTREK DATA} {msg options} {
+        return [lindex [dict get $options -errorcode] 2]
+    }
+}
+
+proc ::booktest::post {fields} {
+    variable request
+    variable csrf
+    variable mount
+    set pairs [list csrf=$csrf]
+    dict for {key value} $fields {
+        lappend pairs $key=[::ttrek::web::user::uri_component $value]
+    }
+    ::ttrek::web::address_book::dispatch $mount [dict replace $request body [join $pairs &]] {} {}
+}
+
+namespace eval ::booktest {
+    bind $uid
+    set elements [::ttrek::web::adapters::widget_catalog {ttrek-web-address-book true} {ttrek-web-address-book /contacts}]
+    interp alias $child widget {} ::ttrek::web::adapters::widget_command $elements
+    set registry [::ttrek::web::widgets::Registry new [list ::ttrek::web::user::widget_access $auth]]
+    $registry register ttrek-web-address-book [dict replace $mount -prefix /contacts -fields {line2 phone}]
+    set get [dict replace $request method GET]
+
+    test address-widget-access {the safe command has no picker alias and guests get no address widgets} -body {
+        set plan [$child eval {widget collect address_book/picker address_book/list address_book/editor}]
+        set guest [$registry fragments $plan {method GET headers {}} {}]
+        list [$child eval {info commands address_book*}] [dict get $guest widget_order] \
+            [catch {$child eval {widget collect {address_book/editor {user_id other}}}}]
+    } -result {address_book {L {}} 1}
+
+    test address-widget-picker {filter by role, preserve supplied data, escape inputs and honor mount settings} -body {
+        set a [call create_address $fields shipping $csrf]
+        call create_address [dict replace $fields label PrivateBilling] billing $csrf
+        set selection [dict get $a selection]
+        set inputs [dict create saved_address $selection name {<script>test</script>} country JP]
+        set plan [$child eval [list widget collect [list address_book/picker [dict create role shipping fields $inputs] destination]]]
+        set fragments [lindex [dict get [$registry fragments $plan $get {}] widget_fragments] 1]
+        set html [lindex [dict get $fragments destination] 1]
+        list [string match "*$selection\" checked*" $html] [string match {*PrivateBilling*} $html] \
+            [string match {*&lt;script&gt;test*} $html] [string match {*name="organization"*} $html] \
+            [string match {*name="line2"*} $html] [string match {*name="save_address"*} $html] \
+            [string match {*href="/contacts"*} $html] [string match {*<form*} $html]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {1 0 1 0 1 1 1 0}
+
+    test address-widget-manager {list and editor include scoped actions, CSRF, revisions and escaped values} -body {
+        set a [call create_address [dict replace $fields label {<Home>}] billing $csrf]
+        call create_address [dict replace $fields label PrivateShipping] shipping $csrf
+        set id [dict get $a id]
+        set rev [dict get $a revision]
+        call set_default billing $id $rev $csrf
+        set plan [$child eval [list widget collect {address_book/list {role billing} saved} \
+            [list address_book/editor [dict create id $id] edit] {address_book/editor {} create}]]
+        set fragments [lindex [dict get [$registry fragments $plan $get {}] widget_fragments] 1]
+        set result {}
+        foreach slot {saved edit create} {
+            set html [lindex [dict get $fragments $slot] 1]
+            lappend result [string match {*action="/contacts"*} $html] [string match "*$csrf*" $html] \
+                [string match "*$rev*" $html] [string match {*&lt;Home&gt;*} $html] [string match {*PrivateShipping*} $html]
+        }
+        lappend result [string match {*class="badge"*} [dict get $fragments saved]] \
+            [string match {*name="billing" value="1" checked*} [dict get $fragments edit]] \
+            [string match {*name="id" value=""*} [dict get $fragments create]]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {1 1 1 1 0 1 1 1 1 0 1 1 0 0 0 1 1 1}
+
+    test address-widget-invalid {reject an invalid role and another member's editor ID} -body {
+        set other [::ttrek::web::address_book::create_address $store user_other $fields billing]
+        set result {}
+        foreach spec [list {address_book/list {role other}} {address_book/picker {role other}} \
+            [list address_book/editor [dict create id [dict get $other id]]]] {
+            catch {$registry fragments [$registry collect $spec] $get {}} msg options
+            lappend result [dict get $options -errorcode]
+        }
+        set result
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {{TTREK DATA 422} {TTREK DATA 422} {TTREK DATA 404}}
+
+    test address-sql {geography is queryable, sensitive fields are individually sealed and indexes exist} -body {
+        set row [call create_address [dict merge $fields {tenant spoof user_id other id bogus}] {shipping billing} $csrf]
+        set id [dict get $row id]
+        set found [sql eval {
+            SELECT user_id, city, state, postal_code, shipping, billing FROM web_addresses
+            WHERE tenant='example' AND user_id=$uid AND id=$id AND country='JP' AND postal_code='00123'
+        }]
+        set sealed {}
+        foreach field {name organization line1 line2 phone label} {
+            set value [sql onecolumn "SELECT $field FROM web_addresses"]
+            lappend sealed [expr {$value ne [dict get $fields $field] &&
+                [::ttrek::web::user::unseal $store $value [list address $uid $id $field]] eq [dict get $fields $field]}]
+        }
+        list [expr {$found eq [list $uid 東京 Tokyo 00123 1 1]}] $sealed \
+            [sql eval {SELECT name FROM sqlite_master WHERE type='index' AND name LIKE 'web_addresses_%' ORDER BY name}] \
+            [sql onecolumn {SELECT count(*) FROM sqlite_master WHERE name='web_address_books'}]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {1 {1 1 1 1 1 1} {web_addresses_billing web_addresses_locality web_addresses_postal web_addresses_shipping} 0}
+
+    test address-reads {only the selected rows are decrypted and ciphertext cannot move between addresses or fields} -body {
+        set a [call create_address $fields shipping $csrf]
+        set b [call create_address $fields billing $csrf]
+        set id [dict get $a id]
+        set other [dict get $b id]
+        sql eval {UPDATE web_addresses SET name=(SELECT name FROM web_addresses WHERE id=$id) WHERE id=$other}
+        set results [list [catch {call get_address $other}] [llength [call list shipping]] \
+            [dict get [call get_address $id] name] [dict get [call resolve shipping [dict get $a selection]] line1]]
+        sql eval {UPDATE web_addresses SET name=line1 WHERE id=$id}
+        lappend results [catch {call get_address $id}]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {1 1 山田 丸の内 1}
+
+    test address-owner {the same public user in another tenant and a different member cannot read or change an address} -body {
+        set a [call create_address $fields shipping $csrf]
+        set id [dict get $a id]
+        set rev [dict get $a revision]
+        call set_default shipping $id $rev $csrf
+        set result {}
+        foreach user [list user_other $uid] tenant {example other} {
+            set scoped [dict replace $store -tenant $tenant]
+            lappend result [::ttrek::web::address_book::list_addresses $scoped $user] \
+                [::ttrek::web::address_book::get_default $scoped $user shipping] \
+                [catch {::ttrek::web::address_book::update_address $scoped $user $id $rev $fields billing}]
+            set role billing
+            lappend result [catch {sql eval {INSERT INTO web_address_defaults VALUES ($tenant,$user,$role,$id)}}]
+        }
+        bind user_other
+        lappend result [status get_address $id] [status resolve shipping [dict get $a selection]] [status set_default shipping $id $rev $csrf]
+    } -cleanup {bind $uid; sql eval {DELETE FROM web_addresses}} -result {{} {} 1 1 {} {} 1 1 404 409 404}
+
+    test address-defaults {default changes do not expire selections, losing a role or deleting clears defaults} -body {
+        set a [call create_address $fields {shipping billing} $csrf]
+        set b [call create_address $fields shipping $csrf]
+        set id [dict get $a id]
+        set rev [dict get $a revision]
+        foreach role {shipping billing} {call set_default $role $id $rev $csrf}
+        set result [list [dict get [call resolve billing [dict get $a selection]] city] \
+            [dict get [call get_default shipping] default_billing] [llength [call list_addresses]]]
+        set bid [dict get $b id]
+        set brev [dict get $b revision]
+        call set_default shipping $bid $brev $csrf
+        lappend result [status set_default billing $bid $brev $csrf] [sql onecolumn {SELECT count(*) FROM web_address_defaults}]
+        call update_address $id $rev $fields shipping $csrf
+        lappend result [call get_default billing] [expr {[dict get [call get_default shipping] id] eq $bid}]
+        set confirmation [dict get [call prepare_removal $bid $brev $csrf] confirmation]
+        lappend result [status delete_address $bid $brev wrong $csrf] [status delete_address $bid $brev $confirmation $csrf] \
+            [sql onecolumn {SELECT count(*) FROM web_address_defaults}] [status get_address $bid]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {東京 1 2 422 2 {} 1 403 200 0 404}
+
+    test address-concurrent {independent edits succeed, stale edits, removals, defaults and selections fail} -setup {
+        set db2 [::tpersist::db_connect -database $filename -autobegin 0]
+        set store2 [dict replace $store -connection $db2]
+    } -body {
+        set a [call create_address $fields shipping $csrf]
+        set b [call create_address $fields billing $csrf]
+        set id [dict get $a id]
+        set rev [dict get $a revision]
+        set confirmation [dict get [call prepare_removal $id $rev $csrf] confirmation]
+        ::ttrek::web::address_book::update_address $store2 $uid $id $rev [dict replace $fields city Osaka] shipping
+        set saved [call get_address $id]
+        list [status update_address [dict get $b id] [dict get $b revision] $fields billing $csrf] \
+            [status update_address $id $rev $fields shipping $csrf] [status delete_address $id $rev $confirmation $csrf] \
+            [status set_default shipping $id $rev $csrf] [status resolve shipping [dict get $a selection]] \
+            [dict get $saved city] [dict get $saved organization] [dict get $saved line2]
+    } -cleanup {::tpersist::db_disconnect $db2; sql eval {DELETE FROM web_addresses}} -result {200 409 409 409 409 Osaka Company 一階}
+
+    test address-permissions {safe aliases enforce identity, arity, roles, POST, write access and CSRF} -body {
+        set result {}
+        bind {}
+        lappend result [status list_addresses]
+        bind $uid GET
+        lappend result [status create_address $fields billing $csrf]
+        bind $uid POST false
+        lappend result [status remember $fields $csrf] [status set_default shipping id rev $csrf]
+        bind $uid
+        lappend result [status get_address user_other id] [status get_default all] [status create_address $fields invalid $csrf]
+        foreach command [list [list create_address $fields shipping] [list update_address id rev $fields billing] \
+            {prepare_removal id rev} {delete_address id rev token} {set_default shipping id rev} [list remember $fields]] {
+            lappend result [status {*}$command invalid]
+        }
+        lappend result [call list_addresses]
+    } -result {401 403 403 403 422 422 422 403 403 403 403 403 403 {}}
+
+    test address-remember {remember only creates shipping addresses and participates in the caller's transaction} -body {
+        ::tpersist::db_begin $db
+        call remember [dict merge $fields {id fake billing 1}] $csrf
+        set saved [lindex [call list shipping] 0]
+        set result [list [dict get $saved roles] [call list billing] [status resolve billing [dict get $saved selection]] \
+            [expr {[string first [dict get $saved selection] [call picker shipping]] >= 0}]]
+        ::tpersist::db_rollback $db
+        lappend result [call list_addresses]
+    } -cleanup {catch {::tpersist::db_rollback $db}} -result {shipping {} 409 1 {}}
+
+    test address-capacity {bounded unique slots enforce the limit even on competing inserts and allow reuse} -body {
+        for {set i 0} {$i < 50} {incr i} {call create_address $fields shipping $csrf}
+        set result [list [status create_address $fields billing $csrf] \
+            [catch {sql eval {UPDATE web_addresses SET slot=1 WHERE slot=50}}] \
+            [catch {sql eval {UPDATE web_addresses SET slot=51 WHERE slot=50}}]]
+        sql eval {DELETE FROM web_addresses WHERE slot=8}
+        lappend result [status create_address $fields billing $csrf] [sql onecolumn {SELECT count(*) FROM web_addresses}]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {422 1 1 200 50}
+
+    test address-billing {checkout receives only billing entries and the configured fields} -body {
+        call create_address $fields shipping $csrf
+        set a [call create_address $fields billing $csrf]
+        call set_default billing [dict get $a id] [dict get $a revision] $csrf
+        set choices [::ttrek::web::address_book::billing_choices $store $uid {country postal_code}]
+        set rows [::tjson::json_to_simple [::tjson::typed_to_json $choices]]
+        set choice [lindex $rows 0]
+        set values [::tjson::json_to_simple [dict get $choice values]]
+        list [llength $rows] [dict get $choice label] [dict get $choice selected] \
+            [lsort [dict keys $values]] [dict get $values postal_code]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {1 Office yes {country postal_code} 00123}
+
+    test address-rollback {a failed default cleanup rolls back the edit and revision together} -setup {
+        set a [call create_address $fields {billing shipping} $csrf]
+        set id [dict get $a id]
+        set rev [dict get $a revision]
+        call set_default billing $id $rev $csrf
+        sql eval {
+            CREATE TRIGGER reject_cleanup BEFORE DELETE ON web_address_defaults
+            BEGIN SELECT RAISE(ABORT, 'test cleanup failure'); END
+        }
+    } -body {
+        set failed [catch {call update_address $id $rev [dict replace $fields city Osaka] shipping $csrf}]
+        set saved [call get_default billing]
+        list $failed [expr {[dict get $saved revision] eq $rev}] [dict get $saved city] [dict get $saved roles]
+    } -cleanup {sql eval {DROP TRIGGER reject_cleanup; DELETE FROM web_addresses}} -result {1 1 東京 {shipping billing}}
+
+    test address-form-retry {validation preserves the submitted revision across a concurrent edit} -body {
+        set form [dict merge $fields {action save shipping 1}]
+        set result [list [dict get [post $form] statusCode]]
+        set a [lindex [call list_addresses] 0]
+        set id [dict get $a id]
+        set rev [dict get $a revision]
+        set form [dict merge $form [dict create id $id revision $rev]]
+        call update_address $id $rev [dict replace $fields city Osaka] shipping $csrf
+        set invalid [post [dict replace $form name {}]]
+        lappend result [dict get $invalid statusCode] [regexp -all $rev [dict get $invalid body]] \
+            [dict get [post $form] statusCode] [dict get [call get_address $id] city]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {303 422 1 409 Osaka}
+
+    test address-editor {native forms use the selected row revision and require confirmed removal} -body {
+        set a [call create_address $fields shipping $csrf]
+        set b [call create_address $fields billing $csrf]
+        set id [dict get $a id]
+        set rev [dict get $a revision]
+        set page [::ttrek::web::address_book::dispatch $mount [dict replace $request method GET queryString edit=$id] {} {}]
+        set result [list [dict get $page statusCode] [regexp -all $rev [dict get $page body]] \
+            [regexp -all [dict get $b revision] [dict get $page body]]]
+        set identity [dict create id $id revision $rev]
+        lappend result [dict get [post [dict merge $identity {action make_default role shipping}]] statusCode]
+        set prompt [post [dict merge $identity {action remove}]]
+        regexp {name="confirmation" value="([^"]+)"} [dict get $prompt body] -> confirmation
+        lappend result [dict get $prompt statusCode] [dict get [post [dict merge $identity \
+            [dict create action confirm_remove confirmation $confirmation]]] statusCode] [call get_default shipping]
+    } -cleanup {sql eval {DELETE FROM web_addresses}} -result {200 3 2 303 200 303 {}}
+
+    $registry destroy
+    interp delete $child
+    sql close
+    ::tpersist::db_disconnect $db
+    file delete $filename
+    foreach handle [list $aead $mac] {::tink::unregister_keyset $handle}
+}
+
+set failed $::tcltest::numTests(Failed)
+::tcltest::cleanupTests
+exit [expr {$failed != 0}]

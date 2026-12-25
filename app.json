@@ -1,0 +1,135 @@
+{
+  "format": "ttrek-web-app/1",
+  "package": "ttrek-web-address-book",
+  "summary": "Personal shipping and billing addresses and a reusable address picker for app forms.",
+  "assetBundles": ["ui-blocks"],
+  "safeInterp": {
+    "command": "address_book",
+    "target": "::ttrek::web::address_book::safe_interp_address_book",
+    "binding": "instances"
+  },
+  "mount": {
+    "native": true,
+    "requires": ["ttrek-web-user"],
+    "hooks": {"init": "::ttrek::web::address_book::initdb"},
+    "command": "::ttrek::web::address_book::mount",
+    "prefix": {
+      "option": "-prefix",
+      "default": "/addresses",
+      "allowRoot": false
+    },
+    "docs": "README.md"
+  },
+  "inputs": {
+    "settings.show_organization": {
+      "type": "boolean",
+      "default": false,
+      "summary": "Collect an optional organization."
+    },
+    "settings.show_additional_address_lines": {
+      "type": "boolean",
+      "default": false,
+      "summary": "Collect optional additional address lines."
+    },
+    "settings.show_contact_phone": {
+      "type": "boolean",
+      "default": true,
+      "summary": "Collect and validate a required international contact phone."
+    }
+  },
+  "router": {
+    "engine": "tpathexp",
+    "strict": true
+  },
+  "routerMiddleware": [],
+  "widgets": {
+    "namespace": "address_book",
+    "elements": {
+      "picker": {
+        "template": "picker.jinja",
+        "access": {"signedIn": true},
+        "prepare": ["::ttrek::web::address_book::prepare_widget", {"bind": "config"}, "picker"],
+        "properties": {
+          "role": {"type": "string", "default": "all"},
+          "fields": {"type": "string", "default": ""}
+        }
+      },
+      "list": {
+        "template": "list.jinja",
+        "access": {"signedIn": true},
+        "prepare": ["::ttrek::web::address_book::prepare_widget", {"bind": "config"}, "list"],
+        "properties": {"role": {"type": "string", "default": "all"}}
+      },
+      "editor": {
+        "template": "editor.jinja",
+        "access": {"signedIn": true},
+        "prepare": ["::ttrek::web::address_book::prepare_widget", {"bind": "config"}, "editor"],
+        "properties": {"id": {"type": "string", "default": ""}}
+      }
+    }
+  },
+  "placements": [
+    {"route": "personal.get", "into": ["user/menu.links", "user/account_actions.links"], "labelKey": "address_book_ui:manage", "order": 30}
+  ],
+  "routes": [
+    {
+      "id": "personal.get",
+      "summary": "View personal addresses.",
+      "methods": [
+        "GET"
+      ],
+      "path": "",
+      "access": {
+        "signedIn": true
+      },
+      "handler": [
+        "::ttrek::web::address_book::dispatch",
+        {
+          "bind": "config"
+        }
+      ]
+    },
+    {
+      "id": "personal.post",
+      "summary": "Manage personal addresses.",
+      "methods": [
+        "POST"
+      ],
+      "path": "",
+      "access": {
+        "signedIn": true
+      },
+      "handler": [
+        "::ttrek::web::address_book::dispatch",
+        {
+          "bind": "config"
+        }
+      ]
+    },
+    {
+      "id": "personal.stylesheet",
+      "summary": "Serve address book styles.",
+      "methods": [
+        "GET"
+      ],
+      "path": "/_assets/book.css",
+      "handler": [
+        "::ttrek::web::address_book::stylesheet",
+        "book.css"
+      ]
+    },
+    {
+      "id": "picker.stylesheet",
+      "summary": "Serve embedded address picker styles.",
+      "methods": [
+        "GET"
+      ],
+      "path": "/_assets/picker.css",
+      "handler": [
+        "::ttrek::web::address_book::stylesheet",
+        "picker.css"
+      ]
+    }
+  ],
+  "cdn": {"files": ["assets/book.css", "assets/picker.css"]}
+}

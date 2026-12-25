@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ copy.confirm_remove }}</title>
+  <link rel="stylesheet" href="{{ ttrek_cdn['ttrek-web-address-book/assets/book.css'] or prefix ~ '/_assets/book.css' }}">
+</head>
+<body>
+<main>
+  <nav><a href="{{ prefix }}">← {{ copy.manage }}</a></nav>
+  <header class="book-title"><h1>{{ copy.confirm_remove }}</h1></header>
+  <section class="card">
+    <h2>{{ entry.label or entry.name }}</h2>
+    <pre>{{ display }}</pre>
+    <form class="actions" method="post" action="{{ prefix }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="revision" value="{{ revision }}">
+      <input type="hidden" name="id" value="{{ id }}">
+      <input type="hidden" name="confirmation" value="{{ confirmation }}">
+      <a href="{{ prefix }}">{{ copy.cancel }}</a>
+      <button class="remove" name="action" value="confirm_remove">{{ copy.remove }}</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,214 @@
+{
+  "entries": [
+    {
+      "key": "remember",
+      "translations": {
+        "en": "Save this new address for future orders"
+      }
+    },
+    {
+      "key": "destination",
+      "translations": {
+        "en": "Delivery address"
+      }
+    },
+    {
+      "key": "one_time",
+      "translations": {
+        "en": "Use a one-time address"
+      }
+    },
+    {
+      "key": "manage",
+      "translations": {
+        "en": "Address book"
+      }
+    },
+    {
+      "key": "add",
+      "translations": {
+        "en": "Add address"
+      }
+    },
+    {
+      "key": "edit",
+      "translations": {
+        "en": "Edit address"
+      }
+    },
+    {
+      "key": "remove",
+      "translations": {
+        "en": "Remove address"
+      }
+    },
+    {
+      "key": "save",
+      "translations": {
+        "en": "Save address"
+      }
+    },
+    {
+      "key": "home",
+      "translations": {
+        "en": "Home"
+      }
+    },
+    {
+      "key": "label",
+      "translations": {
+        "en": "Address nickname (optional)"
+      }
+    },
+    {
+      "key": "use",
+      "translations": {
+        "en": "Use this address for"
+      }
+    },
+    {
+      "key": "shipping",
+      "translations": {
+        "en": "Shipping"
+      }
+    },
+    {
+      "key": "billing",
+      "translations": {
+        "en": "Billing"
+      }
+    },
+    {
+      "key": "empty",
+      "translations": {
+        "en": "No saved addresses yet."
+      }
+    },
+    {
+      "key": "default_shipping",
+      "translations": {
+        "en": "Default shipping address"
+      }
+    },
+    {
+      "key": "default_billing",
+      "translations": {
+        "en": "Default billing address"
+      }
+    },
+    {
+      "key": "make_shipping",
+      "translations": {
+        "en": "Make default for shipping"
+      }
+    },
+    {
+      "key": "make_billing",
+      "translations": {
+        "en": "Make default for billing"
+      }
+    },
+    {
+      "key": "name",
+      "translations": {
+        "en": "Recipient name"
+      }
+    },
+    {
+      "key": "organization",
+      "translations": {
+        "en": "Organization (optional)"
+      }
+    },
+    {
+      "key": "line1",
+      "translations": {
+        "en": "Street address"
+      }
+    },
+    {
+      "key": "line2",
+      "translations": {
+        "en": "Additional address lines (optional)"
+      }
+    },
+    {
+      "key": "city",
+      "translations": {
+        "en": "City or locality"
+      }
+    },
+    {
+      "key": "state",
+      "translations": {
+        "en": "State, province or region"
+      }
+    },
+    {
+      "key": "postal_code",
+      "translations": {
+        "en": "Postal code"
+      }
+    },
+    {
+      "key": "country",
+      "translations": {
+        "en": "Country"
+      }
+    },
+    {
+      "key": "no_matching_countries",
+      "translations": {
+        "en": "No matching countries"
+      }
+    },
+    {
+      "key": "choose",
+      "translations": {
+        "en": "Choose a country"
+      }
+    },
+    {
+      "key": "phone",
+      "translations": {
+        "en": "Contact phone with calling code"
+      }
+    },
+    {
+      "key": "billing_address",
+      "translations": {
+        "en": "Billing address"
+      }
+    },
+    {
+      "key": "choose_address",
+      "translations": {
+        "en": "Choose an address"
+      }
+    },
+    {
+      "key": "enter_address",
+      "translations": {
+        "en": "Enter a new address"
+      }
+    },
+    {
+      "key": "saved",
+      "translations": {
+        "en": "Saved addresses"
+      }
+    },
+    {
+      "key": "cancel",
+      "translations": {
+        "en": "Cancel"
+      }
+    },
+    {
+      "key": "confirm_remove",
+      "translations": {
+        "en": "Remove this address?"
+      }
+    }
+  ]
+}
